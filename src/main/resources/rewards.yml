@@ -1,0 +1,56 @@
+gift:
+  title:
+    enabled: true
+    title: "&c&lMERRY CHRISTMAS"
+    subtitle: "&fChúc bạn một mùa Giáng Sinh an lành!"
+    fade-in: 10
+    stay: 60
+    fade-out: 20
+
+  sound:
+    enabled: true
+    name: "UI_TOAST_CHALLENGE_COMPLETE"
+    volume: 1.0
+    pitch: 1.0
+
+  broadcast:
+    enabled: true
+    message: "&e%player% &fđã nhận quà Giáng Sinh!"
+
+  items:
+    diamond:
+      material: DIAMOND
+      amount: 32
+      display-name: "&bKim Cương"
+      lore:
+        - "&7Quà Giáng Sinh"
+      glow: false
+
+    christmas_sword:
+      material: DIAMOND_SWORD
+      amount: 1
+      display-name: "&c&lChristmas Sword"
+      lore:
+        - "&7Vật phẩm đặc biệt"
+      enchantments:
+        SHARPNESS: 5
+        UNBREAKING: 3
+      unbreakable: true
+      glow: true
+
+    mmoitem_wand:
+      provider: mmoitems
+      provider-id: "WAND:SANTA_WAND"
+      amount: 1
+
+    nexo_charm:
+      provider: nexo
+      provider-id: "snow_charm"
+      amount: 1
+
+  economy:
+    enabled: true
+    amount: 10000
+
+  commands:
+    - "eco give %player% 10000"

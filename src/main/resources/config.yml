@@ -1,0 +1,14 @@
+settings:
+  enabled: true
+  prefix: "&c&lGIANG SINH &8»"
+  debug: false
+
+claim:
+  one-time-only: true
+  cooldown: 0
+  check-inventory: true
+  drop-overflow: false
+
+database:
+  file: "data.db"
+  backup-folder: "backups"

@@ -1,0 +1,52 @@
+boxes:
+  hop_qua_giang_sinh:
+    display-name: "&c&lHòm Quà Giáng Sinh"
+    lore:
+      - "&7Click chuột phải để mở"
+      - "&7Chứa phần thưởng ngẫu nhiên"
+    picks: 2
+    guaranteed-items:
+      snowball_stack:
+        material: SNOWBALL
+        amount: 16
+        display-name: "&fTuyết Cầu"
+    pool:
+      diamond_reward:
+        weight: 50
+        material: DIAMOND
+        amount: 5
+        display-name: "&bKim Cương May Mắn"
+      emerald_reward:
+        weight: 30
+        material: EMERALD
+        amount: 10
+        display-name: "&aNgọc Lục Bảo"
+      mmoitem_reward:
+        weight: 10
+        provider: mmoitems
+        provider-id: "SWORD:SANTA_BLADE"
+        amount: 1
+      nexo_reward:
+        weight: 10
+        provider: nexo
+        provider-id: "christmas_hat"
+        amount: 1
+    economy:
+      enabled: true
+      amount: 2000
+    commands: []
+    title:
+      enabled: true
+      title: "&c&lMỞ HÒM QUÀ"
+      subtitle: "&fChúc may mắn!"
+      fade-in: 10
+      stay: 40
+      fade-out: 10
+    sound:
+      enabled: true
+      name: "ENTITY_PLAYER_LEVELUP"
+      volume: 1.0
+      pitch: 1.2
+    broadcast:
+      enabled: true
+      message: "&e%player% &fvừa mở &c&lHòm Quà Giáng Sinh&f!"
