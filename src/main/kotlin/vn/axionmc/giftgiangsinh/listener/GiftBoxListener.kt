@@ -23,6 +23,13 @@ class GiftBoxListener(private val manager: GiftBoxManager) : Listener {
         val player = event.player
         if (item.amount <= 1) {
             player.inventory.setItemInMainHand(null)
+
+//
+//            val player = event.player
+//            if (item.amount <= 1) {
+//                player.inventory.setItemInMainHand(null)
+//
+//
         } else {
             item.amount -= 1
         }

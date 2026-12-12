@@ -97,6 +97,28 @@ class GiftCommand(private val plugin: GiftGiangSinh) : CommandExecutor, TabCompl
         }
     }
 
+//    private fun handleHelp(sender: CommandSender) {
+//        send(sender, "help-header")
+//        sender.sendMessage(ColorUtil.colorize("&7/ggs &f- Nhận quà"))
+//        sender.sendMessage(ColorUtil.colorize("&7/ggs help &f- Xem hướng dẫn"))
+//        if (sender.hasPermission("giftgiangsinh.admin")) {
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs reload [messages|rewards|settings]"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs give <player>"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs giveall"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs reset <player>"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs resetall"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs check <player>"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs preview [player]"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs stats"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs top"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs debug"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs database [backup|info]"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs givebox <player> <boxId>"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs listboxes"))
+//            sender.sendMessage(ColorUtil.colorize("&7/ggs providers"))
+//        }
+//    }
+
     private fun handleReload(sender: CommandSender, args: Array<out String>) {
         if (!requirePermission(sender, "giftgiangsinh.admin.reload")) return
         when (args.getOrNull(1)?.lowercase(Locale.ROOT)) {
@@ -181,6 +203,25 @@ class GiftCommand(private val plugin: GiftGiangSinh) : CommandExecutor, TabCompl
         }
     }
 
+
+//    private fun handleGiveAll(sender: CommandSender) {
+//        if (!requirePermission(sender, "giftgiangsinh.admin.give")) return
+//        val onlinePlayers = Bukkit.getOnlinePlayers().toList()
+//        var remaining = onlinePlayers.size
+//        if (remaining == 0) {
+//            send(sender, "gift-given-all", "%count%" to "0")
+//            return
+//        }
+//        onlinePlayers.forEach { target ->
+//            plugin.giftService.claim(target).whenComplete { _, _ ->
+//                remaining--
+//                if (remaining == 0) {
+//                    send(sender, "gift-given-all", "%count%" to onlinePlayers.size.toString())
+//                }
+//            }
+//        }
+//    }
+
     private fun handleReset(sender: CommandSender, args: Array<out String>) {
         if (!requirePermission(sender, "giftgiangsinh.admin.reset")) return
         val name = args.getOrNull(1)
@@ -221,6 +262,18 @@ class GiftCommand(private val plugin: GiftGiangSinh) : CommandExecutor, TabCompl
             plugin.giftService.buildRewardItems(reward).forEach { target.inventory.addItem(it) }
         }
     }
+
+
+
+//    private fun handlePreview(sender: CommandSender, args: Array<out String>) {
+//        if (!requirePermission(sender, "giftgiangsinh.admin.preview")) return
+//        val reward = plugin.configManager.reward
+//        sender.sendMessage(ColorUtil.colorize("&7Preview: ${reward.items.size} items, economy=${reward.economy.amount}"))
+//        val target = args.getOrNull(1)?.let { Bukkit.getPlayerExact(it) }
+//        if (target != null) {
+//            plugin.giftService.buildRewardItems(reward).forEach { target.inventory.addItem(it) }
+//        }
+//    }
 
     private fun handleTest(sender: CommandSender) {
         if (!requirePermission(sender, "giftgiangsinh.admin")) return

@@ -3,7 +3,7 @@ version: '1.0.0'
 main: vn.axionmc.giftgiangsinh.GiftGiangSinh
 api-version: '1.21'
 folia-supported: true
-authors: [axionmc]
+authors: [AxionMC x DJ STIO]
 softdepend: [Vault, MMOItems, Nexo, ItemsAdder, Oraxen, PlaceholderAPI]
 
 commands:

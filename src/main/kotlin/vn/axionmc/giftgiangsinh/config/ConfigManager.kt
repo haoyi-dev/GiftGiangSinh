@@ -120,6 +120,19 @@ class ConfigManager(private val plugin: JavaPlugin) {
         return RewardSet(items, title, sound, broadcast, economy, commands)
     }
 
+
+//    private fun parseReward(section: YamlConfiguration): RewardSet {
+//        val root = section.getConfigurationSection("gift") ?: return emptyRewardSet()
+//        val title = parseTitle(root.getConfigurationSection("title"))
+//        val sound = parseSound(root.getConfigurationSection("sound"))
+//        val broadcast = parseBroadcast(root.getConfigurationSection("broadcast"))
+//        val economy = parseEconomy(root.getConfigurationSection("economy"))
+//        val commands = root.getStringList("commands")
+//        val items = parseItems(root.getConfigurationSection("items"))
+//        return RewardSet(items, title, sound, broadcast, economy, commands)
+//    }
+
+
     private fun parseBoxes(section: YamlConfiguration): Map<String, GiftBoxDefinition> {
         val root = section.getConfigurationSection("boxes") ?: return emptyMap()
         val result = mutableMapOf<String, GiftBoxDefinition>()
@@ -228,6 +241,44 @@ class ConfigManager(private val plugin: JavaPlugin) {
             hideAttributes = itemSection.getBoolean("hide-attributes", false),
         )
     }
+
+
+//    private fun parseSingleItem(id: String, itemSection: ConfigurationSection): RewardItem? {
+//        val provider = itemSection.getString("provider") ?: "vanilla"
+//        val material = itemSection.getString("material") ?: ""
+//        val providerId = itemSection.getString("provider-id") ?: ""
+//        if (provider == "vanilla" && material.isBlank()) {
+//            return null
+//        }
+//        if (provider != "vanilla" && providerId.isBlank()) {
+//            return null
+//        }
+//        val enchantMap = mutableMapOf<String, Int>()
+//        val enchantSection = itemSection.getConfigurationSection("enchantments")
+//        if (enchantSection != null) {
+//            for (key in enchantSection.getKeys(false)) {
+//                enchantMap[key] = enchantSection.getInt(key, 1)
+//            }
+//        }
+//        return RewardItem(
+//            id = id,
+//            provider = provider,
+//            providerId = providerId,
+//            material = material,
+//            amount = itemSection.getInt("amount", 1),
+//            displayName = itemSection.getString("display-name") ?: "",
+//            lore = itemSection.getStringList("lore"),
+//            enchantments = enchantMap,
+//            unbreakable = itemSection.getBoolean("unbreakable", false),
+//            customModelData = if (itemSection.contains("custom-model-data")) {
+//                itemSection.getInt("custom-model-data")
+//            } else {
+//                null
+//            },
+//            glow = itemSection.getBoolean("glow", false),
+//            hideAttributes = itemSection.getBoolean("hide-attributes", false),
+//        )
+//    }
 
     private fun emptyRewardSet(): RewardSet = RewardSet(
         items = emptyList(),
