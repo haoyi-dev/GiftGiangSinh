@@ -1,3 +1,8 @@
+# Copyright (c) 2026 Nguyen Quyet
+#
+# Licensed under the MIT License.
+# See LICENSE file in the project root for details.
+
 settings:
   enabled: true
   prefix: "&c&lGIANG SINH &8»"
