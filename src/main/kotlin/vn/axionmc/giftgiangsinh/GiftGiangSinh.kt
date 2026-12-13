@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Nguyen Quyet
+ *
+ * Licensed under the MIT License.
+ * See LICENSE file in the project root for details.
+ */
+
 package vn.axionmc.giftgiangsinh
 
 import org.bukkit.Bukkit
